@@ -8,11 +8,13 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.client.renderer.entity.EntityRenderer;
+import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.util.Mth;
 import net.minecraft.util.context.ContextKey;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
@@ -23,8 +25,8 @@ public class PaperDollRenderer {
     public static final ContextKey<OptionalInt> MODEL_ALPHA_KEY = new ContextKey<>(PaperDoll.id("model_alpha"));
 
     /**
-     * @see net.minecraft.client.gui.screens.inventory.InventoryScreen#extractEntityInInventoryFollowsMouse(GuiGraphicsExtractor,
-     *         int, int, int, int, int, float, float, float, LivingEntity)
+     * @see net.minecraft.client.gui.screens.social.EntityPortraitWidget#extractEntityInInventoryFollowsMouse(GuiGraphicsExtractor,
+     *         int, int, int, int, float, float, float, EntityRenderState)
      */
     public static void extractEntityInInventory(GuiGraphicsExtractor guiGraphics, int x1, int y1, int x2, int y2, int scale, float yOffset, LivingEntity livingEntity, float partialTick) {
         Quaternionf rotation = new Quaternionf().rotateZ(Mth.PI);
@@ -53,7 +55,7 @@ public class PaperDollRenderer {
     }
 
     /**
-     * @see net.minecraft.client.gui.screens.inventory.InventoryScreen#extractRenderState(LivingEntity)
+     * @see net.minecraft.client.gui.screens.social.EntityPortraitWidget#extractRenderState(Entity)
      */
     private static LivingEntityRenderState extractRenderState(LivingEntity livingEntity, float partialTick) {
         EntityRenderDispatcher entityRenderDispatcher = Minecraft.getInstance().getEntityRenderDispatcher();

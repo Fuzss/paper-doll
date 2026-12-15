@@ -5,7 +5,6 @@ import fuzs.paperdoll.common.client.util.PaperDollRenderer;
 import fuzs.paperdoll.common.config.ClientConfig;
 import fuzs.paperdoll.common.config.DisplayAction;
 import fuzs.puzzleslib.common.api.client.gui.v2.AnchorPoint;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
@@ -59,7 +58,7 @@ public class PaperDollHandler {
         yRotOffsetO = yRotOffset;
         // Apply rotation change from original entity.
         float maxRotationYaw = (float) PaperDoll.CONFIG.get(ClientConfig.class).headMovement.maxRotationYaw;
-        yRotOffset = Mth.clamp(yRotOffset + (player.yHeadRot - player.yHeadRotO) * 0.5F,
+        yRotOffset = Math.clamp(yRotOffset + (player.yHeadRot - player.yHeadRotO) * 0.5F,
                 -maxRotationYaw,
                 maxRotationYaw);
 
@@ -74,7 +73,7 @@ public class PaperDollHandler {
         }
     }
 
-    public static void extractPaperDoll(GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker) {
+    public static void extractPaperDoll(GuiGraphicsExtractor guiGraphics) {
         Profiler.get().push("paperDoll");
         Minecraft minecraft = Minecraft.getInstance();
         if (!minecraft.gui.hud.isHidden() && minecraft.player != null && !minecraft.player.isInvisible()
@@ -82,7 +81,7 @@ public class PaperDollHandler {
             ClientConfig config = PaperDoll.CONFIG.get(ClientConfig.class);
             if (minecraft.options.getCameraType().isFirstPerson() || !config.firstPersonOnly) {
                 if (remainingDisplayTicks > 0 || config.isAlwaysDisplayed()) {
-                    float partialTick = deltaTracker.getGameTimeDeltaPartialTick(false);
+                    float partialTick = guiGraphics.deltaTracker().getGameTimeDeltaPartialTick(false);
                     int scale = config.scale * 5;
                     int size = scale * 7 / 2;
                     AnchorPoint.Positioner positioner = config.anchorPoint.createPositioner(guiGraphics.guiWidth(),
